@@ -1,0 +1,33 @@
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Downloaded datasets (regenerated automatically by torchvision download=True)
+Talleres/Taller2/data/MNIST/
+
+# Local agent cache
+.atl/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# NOTE: trained models (*.keras, *.pth) and results (*.npz, *.json, *.csv)
+# are intentionally tracked because the Taller 3 Streamlit app loads them at runtime.
