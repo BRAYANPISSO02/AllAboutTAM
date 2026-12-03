@@ -1,0 +1,89 @@
+{
+  "notebook_origen": "03_TRABAJO-CLASES/RED_DENSA_CONVOLUCIONAL.ipynb",
+  "modelos": {
+    "red_densa": {
+      "archivo": "modelo_denso.keras",
+      "variable_notebook": "model_dense",
+      "nombre_keras": "Modelo_Denso",
+      "input_shape": [
+        null,
+        784
+      ],
+      "output_shape": [
+        null,
+        10
+      ],
+      "num_parametros": 55050
+    },
+    "red_convolucional": {
+      "archivo": "modelo_convolucional.keras",
+      "variable_notebook": "model_conv",
+      "nombre_keras": "Modelo_Convolucional",
+      "input_shape": [
+        null,
+        28,
+        28,
+        1
+      ],
+      "output_shape": [
+        null,
+        10
+      ],
+      "num_parametros": 50186
+    }
+  },
+  "normalizacion": {
+    "tipo": "escalado_lineal",
+    "formula": "pixel.astype('float32') / 255.0",
+    "rango": [
+      0.0,
+      1.0
+    ],
+    "dtype": "float32",
+    "requiere_escalador_externo": false
+  },
+  "imagenes": {
+    "dataset_base": "MNIST",
+    "escala_color": "grises (L)",
+    "dimensiones_px": [
+      28,
+      28
+    ],
+    "polaridad_esperada": "fondo_negro_digito_blanco"
+  },
+  "clases_salida": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "preprocesamiento_notebook_original": {
+    "funcion": "predecir_imagen_externa",
+    "conversion_color": "L",
+    "redimensionamiento_px": [
+      28,
+      28
+    ],
+    "interpolacion": "PIL.Image.Resampling.LANCZOS",
+    "criterio_inversion_polaridad": "np.mean(datos) > 127.0",
+    "umbral_limpieza_fondo": 0.2,
+    "factor_realce_contraste": 1.3,
+    "recorte_rango": [
+      0.0,
+      1.0
+    ]
+  },
+  "versiones": {
+    "python": "3.13.16",
+    "tensorflow": "2.21.0",
+    "keras": "3.13.2",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3"
+  }
+}

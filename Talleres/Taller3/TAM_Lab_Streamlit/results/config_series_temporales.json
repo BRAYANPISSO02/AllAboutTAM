@@ -1,0 +1,234 @@
+{
+  "notebook_origen": "PREDICCION_SERIES_TEMPORALES.ipynb",
+  "fs_hz": 1000,
+  "window": 100,
+  "horizon": 20,
+  "step": 5,
+  "seed": 42,
+  "epochs_max": 50,
+  "batch_size": 32,
+  "split": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "normalizacion": "StandardScaler ajustado solo con entrenamiento",
+  "optimizador": "adam",
+  "loss": "mse",
+  "early_stopping": {
+    "monitor": "val_loss",
+    "patience": 10,
+    "restore_best_weights": true
+  },
+  "prediccion_recursiva": "Realimentar solo la primera salida durante p pasos",
+  "versiones": {
+    "python": "3.13.18",
+    "tensorflow": "2.21.0",
+    "keras": "3.13.2",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.6.1"
+  },
+  "experimentos": {
+    "determinista": {
+      "archivo_datos": "datos_determinista.npz",
+      "archivo_historial": "history_determinista.json",
+      "num_muestras": 4000,
+      "limites_particion": [
+        2800,
+        3400
+      ],
+      "ventanas": {
+        "train": 537,
+        "val": 97,
+        "test": 97
+      },
+      "scaler": {
+        "mean": -0.01638190720110794,
+        "scale": 0.7117235094018772,
+        "var": 0.506550353835324
+      },
+      "modelos": {
+        "DNN": {
+          "archivo": "model_determinista_DNN.keras",
+          "input_shape": [
+            null,
+            100
+          ],
+          "output_shape": [
+            null,
+            20
+          ],
+          "parametros": 11924,
+          "epochs": 50,
+          "mejor_epoca": 50,
+          "validacion_recarga": {
+            "ventanas": 97,
+            "diff_max_directo": 0.0,
+            "diff_max_recursivo": 0.0
+          }
+        },
+        "RNN": {
+          "archivo": "model_determinista_RNN.keras",
+          "input_shape": [
+            null,
+            100,
+            1
+          ],
+          "output_shape": [
+            null,
+            20
+          ],
+          "parametros": 5524,
+          "epochs": 33,
+          "mejor_epoca": 23,
+          "validacion_recarga": {
+            "ventanas": 97,
+            "diff_max_directo": 0.0,
+            "diff_max_recursivo": 0.0
+          }
+        },
+        "LSTM": {
+          "archivo": "model_determinista_LSTM.keras",
+          "input_shape": [
+            null,
+            100,
+            1
+          ],
+          "output_shape": [
+            null,
+            20
+          ],
+          "parametros": 18196,
+          "epochs": 50,
+          "mejor_epoca": 49,
+          "validacion_recarga": {
+            "ventanas": 97,
+            "diff_max_directo": 0.0,
+            "diff_max_recursivo": 0.0
+          }
+        },
+        "GRU": {
+          "archivo": "model_determinista_GRU.keras",
+          "input_shape": [
+            null,
+            100,
+            1
+          ],
+          "output_shape": [
+            null,
+            20
+          ],
+          "parametros": 14164,
+          "epochs": 50,
+          "mejor_epoca": 50,
+          "validacion_recarga": {
+            "ventanas": 97,
+            "diff_max_directo": 0.0,
+            "diff_max_recursivo": 0.0
+          }
+        }
+      }
+    },
+    "compleja": {
+      "archivo_datos": "datos_compleja.npz",
+      "archivo_historial": "history_compleja.json",
+      "num_muestras": 4000,
+      "limites_particion": [
+        2800,
+        3400
+      ],
+      "ventanas": {
+        "train": 537,
+        "val": 97,
+        "test": 97
+      },
+      "scaler": {
+        "mean": 0.7451339847303805,
+        "scale": 0.8957761045803673,
+        "var": 0.8024148295371771
+      },
+      "modelos": {
+        "DNN": {
+          "archivo": "model_compleja_DNN.keras",
+          "input_shape": [
+            null,
+            100
+          ],
+          "output_shape": [
+            null,
+            20
+          ],
+          "parametros": 11924,
+          "epochs": 50,
+          "mejor_epoca": 43,
+          "validacion_recarga": {
+            "ventanas": 97,
+            "diff_max_directo": 0.0,
+            "diff_max_recursivo": 0.0
+          }
+        },
+        "RNN": {
+          "archivo": "model_compleja_RNN.keras",
+          "input_shape": [
+            null,
+            100,
+            1
+          ],
+          "output_shape": [
+            null,
+            20
+          ],
+          "parametros": 5524,
+          "epochs": 39,
+          "mejor_epoca": 29,
+          "validacion_recarga": {
+            "ventanas": 97,
+            "diff_max_directo": 0.0,
+            "diff_max_recursivo": 0.0
+          }
+        },
+        "LSTM": {
+          "archivo": "model_compleja_LSTM.keras",
+          "input_shape": [
+            null,
+            100,
+            1
+          ],
+          "output_shape": [
+            null,
+            20
+          ],
+          "parametros": 18196,
+          "epochs": 31,
+          "mejor_epoca": 21,
+          "validacion_recarga": {
+            "ventanas": 97,
+            "diff_max_directo": 0.0,
+            "diff_max_recursivo": 0.0
+          }
+        },
+        "GRU": {
+          "archivo": "model_compleja_GRU.keras",
+          "input_shape": [
+            null,
+            100,
+            1
+          ],
+          "output_shape": [
+            null,
+            20
+          ],
+          "parametros": 14164,
+          "epochs": 33,
+          "mejor_epoca": 23,
+          "validacion_recarga": {
+            "ventanas": 97,
+            "diff_max_directo": 0.0,
+            "diff_max_recursivo": 0.0
+          }
+        }
+      }
+    }
+  }
+}

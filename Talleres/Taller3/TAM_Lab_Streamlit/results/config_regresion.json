@@ -1,0 +1,198 @@
+{
+  "notebook_origen": "03_TRABAJO-CLASES/REGRESION.ipynb",
+  "modulo_destino": "REGRESIÓN_CONV",
+  "preprocesamiento": {
+    "normalizacion_entrada": false,
+    "normalizacion_salida": false,
+    "requiere_escalador_externo": false,
+    "dtype_entrada": "float32",
+    "input_shape": [
+      null,
+      1
+    ],
+    "nota": "Las variables x e y se utilizan directamente en su escala original."
+  },
+  "experimentos": {
+    "lineal": {
+      "archivo_modelo": "model_lineal.keras",
+      "archivo_historial": "history_regresion_lineal.json",
+      "archivo_datos": "predicciones_regresion_lineal.npz",
+      "nombre_keras": "functional",
+      "input_shape": [
+        null,
+        1
+      ],
+      "output_shape": [
+        null,
+        1
+      ],
+      "num_parametros": 2,
+      "parametros_funcion_real": {
+        "formula": "y = m * x + b",
+        "m": 3.0,
+        "b": 1.0,
+        "rango_x": [
+          -10.0,
+          9.989999771118164
+        ],
+        "paso_x": 0.009999999999999787,
+        "muestreo_uniforme": true,
+        "num_muestras_total": 2000,
+        "num_train": 1600,
+        "num_test": 400,
+        "ruido": null,
+        "desviacion_residuos_generacion": 0.0
+      },
+      "pesos_aprendidos": {
+        "m_estimado": 2.9997708797454834,
+        "b_estimado": 0.9994339346885681,
+        "error_absoluto_pendiente": 0.00022912025451660156,
+        "error_absoluto_intercepto": 0.0005660653114318848
+      },
+      "hiperparametros": {
+        "optimizador": "adam",
+        "loss": "mse",
+        "metricas": [
+          "mae"
+        ],
+        "epochs": 100,
+        "batch_size": null,
+        "test_size": 0.2,
+        "random_state": null
+      },
+      "metricas_entrenamiento": {
+        "mse": 2.040989917165822e-06,
+        "rmse": 0.0014286321840018242,
+        "mae": 0.0012039491157133941,
+        "r2": 0.9999999931167414
+      },
+      "metricas_prueba": {
+        "mse": 2.182739515761436e-06,
+        "rmse": 0.0014774097318487637,
+        "mae": 0.0012604151840353195,
+        "r2": 0.9999999930433668
+      },
+      "metricas_grid": {
+        "mse": 2.0693398368849448e-06,
+        "rmse": 0.0014385200161572118,
+        "mae": 0.0012152423293777792,
+        "r2": 0.9999999931021988
+      },
+      "validacion_recarga": {
+        "muestras_verificadas": 400,
+        "diff_max_abs": 0.0,
+        "equivalencia_ok": true
+      }
+    },
+    "coseno": {
+      "archivo_modelo": "model_coseno.keras",
+      "archivo_historial": "history_regresion_coseno.json",
+      "archivo_datos": "predicciones_regresion_coseno.npz",
+      "nombre_keras": "functional_1",
+      "input_shape": [
+        null,
+        1
+      ],
+      "output_shape": [
+        null,
+        1
+      ],
+      "num_parametros": 8513,
+      "arquitectura": [
+        {
+          "capa": "Input",
+          "shape": [
+            1
+          ]
+        },
+        {
+          "capa": "Dense",
+          "nombre": "dense_1",
+          "parametros": 128,
+          "units": 64,
+          "activation": "selu"
+        },
+        {
+          "capa": "Dense",
+          "nombre": "dense_2",
+          "parametros": 4160,
+          "units": 64,
+          "activation": "selu"
+        },
+        {
+          "capa": "Dense",
+          "nombre": "dense_3",
+          "parametros": 4160,
+          "units": 64,
+          "activation": "selu"
+        },
+        {
+          "capa": "Dense",
+          "nombre": "dense_4",
+          "parametros": 65,
+          "units": 1,
+          "activation": "linear"
+        }
+      ],
+      "parametros_funcion_real": {
+        "formula": "y = cos(2 * pi * f * x)",
+        "f_hz": 2.0,
+        "fs_hz": 1000.0,
+        "periodo_s": 0.5,
+        "periodo_muestreo_s": 0.001,
+        "muestras_por_periodo": 500.0,
+        "rango_x": [
+          -2.0,
+          1.9989999532699585
+        ],
+        "num_muestras_total": 4000,
+        "num_train": 3200,
+        "num_test": 800,
+        "ruido": null,
+        "desviacion_residuos_generacion": 0.0
+      },
+      "hiperparametros": {
+        "optimizador": "adam",
+        "loss": "mse",
+        "metricas": [
+          "mae"
+        ],
+        "epochs": 300,
+        "batch_size": null,
+        "test_size": 0.2,
+        "random_state": null
+      },
+      "metricas_entrenamiento": {
+        "mse": 0.007715761554284512,
+        "rmse": 0.08783940775235516,
+        "mae": 0.07498963776756692,
+        "r2": 0.9844011679516453
+      },
+      "metricas_prueba": {
+        "mse": 0.007201795874716152,
+        "rmse": 0.08486339537584006,
+        "mae": 0.07293374825156539,
+        "r2": 0.9861727796848371
+      },
+      "metricas_grid": {
+        "mse": 0.007612966936161587,
+        "rmse": 0.08725231765495738,
+        "mae": 0.07457845423172768,
+        "r2": 0.9847740661276752
+      },
+      "validacion_recarga": {
+        "muestras_verificadas": 800,
+        "diff_max_abs": 0.0,
+        "equivalencia_ok": true
+      }
+    }
+  },
+  "versiones": {
+    "python": "3.13.18",
+    "tensorflow": "2.21.0",
+    "keras": "3.13.2",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.6.1"
+  }
+}

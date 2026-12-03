@@ -1,0 +1,11 @@
+# Dependencias verificadas para TAM Lab (Python 3.12 64-bit, Windows y Linux en CPU)
+# Compatible con los 12 modelos .keras preentrenados (TensorFlow 2.21.0 / Keras 3.13.2)
+streamlit==1.68.0
+tensorflow-cpu==2.21.0
+keras==3.13.2
+altair==6.3.0
+numpy==2.5.5
+pandas==3.1.2
+pillow==13.0.0
+pypdf==7.2.0
+chromadb==1.5.9
